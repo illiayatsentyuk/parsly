@@ -56,9 +56,15 @@ importers:
       axios:
         specifier: 1.14.0
         version: 1.14.0
+      jsqr:
+        specifier: 1.4.0
+        version: 1.4.0
       nuxt:
         specifier: 4.3.1
         version: 4.3.1(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@parcel/watcher@2.6.0)(@types/node@18.17.5)(@vue/compiler-sfc@3.5.45)(bare-buffer@3.7.1)(cac@6.7.14)(commander@14.0.3)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.5.0(jiti@2.7.0))(giget@3.3.1)(ioredis@5.11.1)(lightningcss@1.33.0)(magicast@0.5.5)(optionator@0.9.4)(rolldown@1.2.16)(rollup@4.67.5)(sass@1.101.0)(srvx@0.11.22)(stylelint@17.3.0(typescript@6.0.3))(terser@5.51.2)(typescript@6.0.3)(vite@8.3.6(@types/node@18.17.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.51.2)(yaml@2.9.1))(webpack@5.112.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.32))(yaml@2.9.1)
+      uqr:
+        specifier: 0.1.3
+        version: 0.1.3
       vee-validate:
         specifier: 4.15.1
         version: 4.15.1(vue@3.5.28(typescript@6.0.3))
@@ -5192,6 +5198,9 @@ packages:
 
   jsonify@0.0.1:
     resolution: {integrity: sha512-2/Ki0GcmuqSrgFyelQq9M05y7PS0mEwuIzrf3f1fPqkVDVRvZrPZtVSMHxdgo8Aq0sxAOb/cr2aqqA3LeWHVPg==}
+
+  jsqr@1.4.0:
+    resolution: {integrity: sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==}
 
   jstransformer@1.0.0:
     resolution: {integrity: sha512-C9YK3Rf8q6VAPDCCU9fnqo3mAfOH6vUGnMcP4AQAYIEpWtfGLpwOTmZ+igtdK5y+VvI2n3CyYSzy4Qh34eq24A==}
@@ -13181,6 +13190,8 @@ snapshots:
   jsonc-parser@3.3.1: {}
 
   jsonify@0.0.1: {}
+
+  jsqr@1.4.0: {}
 
   jstransformer@1.0.0:
     dependencies:

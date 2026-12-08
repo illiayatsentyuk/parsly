@@ -42,7 +42,8 @@ const props = withDefaults(
 <style lang="scss" scoped>
 .app-checkbox {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
+  line-height: 1.4;
   gap: var(--space-3);
   font-size: var(--text-sm);
   cursor: pointer;
@@ -59,6 +60,9 @@ const props = withDefaults(
     justify-content: center;
     width: 18px;
     height: 18px;
+
+    // Centers the box on the first text line (14px × 1.4 ≈ 20px).
+    margin-top: 1px;
     border: 1.5px solid var(--color-border-strong);
     border-radius: 4px;
     background: var(--color-surface);

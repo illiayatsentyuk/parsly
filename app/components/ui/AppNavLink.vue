@@ -1,13 +1,21 @@
 <script setup lang="ts">
-import type { RouteLocationRaw } from "vue-router";
-
 const props = defineProps<{
-  to: RouteLocationRaw;
+  /** Route path; the link is active on it and on every route below it. */
+  to: string;
 }>();
+
+const isRouteActive = useIsRouteActive();
+const isActive = computed(() => isRouteActive(props.to));
 </script>
 
 <template>
-  <NuxtLink :to="props.to" class="app-nav-link">
+  <NuxtLink
+    :to="props.to"
+    :class="['app-nav-link', { 'app-nav-link--active': isActive }]"
+    :aria-current="isActive ? 'page' : undefined"
+    active-class=""
+    exact-active-class=""
+  >
     <slot />
   </NuxtLink>
 </template>
@@ -25,12 +33,13 @@ const props = defineProps<{
     background-color var(--duration-fast),
     color var(--duration-fast);
 
-  &:hover:not([aria-current="page"]) {
+  &:hover:not(.app-nav-link--active) {
     background: var(--color-surface-2);
     color: var(--color-text);
   }
 
-  &[aria-current="page"] {
+  // Active on the link's route and every nested route.
+  &--active {
     background: var(--color-primary-soft);
     color: var(--color-primary);
     font-weight: 600;

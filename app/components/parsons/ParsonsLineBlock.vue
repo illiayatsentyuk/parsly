@@ -72,6 +72,22 @@ const indentStyle = computed(() => ({
     <span class="parsons-line-block__indent" :style="indentStyle" aria-hidden="true"></span>
     <code class="parsons-line-block__code">{{ props.code }}</code>
     <span v-if="props.movedLabel" class="parsons-line-block__moved">{{ props.movedLabel }}</span>
+    <svg
+      v-if="isStudent && (props.state === 'correct' || props.state === 'wrong')"
+      :class="['parsons-line-block__mark', `parsons-line-block__mark--${props.state}`]"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path v-if="props.state === 'correct'" d="M5 12.5l4.5 4.5L19 7.5" />
+      <path v-else d="M7 7l10 10M17 7L7 17" />
+    </svg>
     <AppIconButton
       v-if="!isStudent"
       class="parsons-line-block__remove"
@@ -96,6 +112,10 @@ const indentStyle = computed(() => ({
   color: var(--color-text);
   text-align: left;
   cursor: grab;
+
+  // Pointer events drive drag-and-drop; the browser must not scroll or select text instead.
+  touch-action: none;
+  user-select: none;
   transition:
     background-color var(--duration-base),
     border-color var(--duration-base),
@@ -132,7 +152,20 @@ const indentStyle = computed(() => ({
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     line-height: var(--leading-code);
+    tab-size: 4;
     white-space: pre;
+  }
+
+  &__mark {
+    flex: none;
+
+    &--correct {
+      color: var(--color-success);
+    }
+
+    &--wrong {
+      color: var(--color-danger);
+    }
   }
 
   &__moved {
@@ -147,6 +180,17 @@ const indentStyle = computed(() => ({
     padding-right: var(--space-3);
     border-radius: var(--radius-lg);
     font: inherit;
+
+    .parsons-line-block__handle {
+      display: none;
+    }
+
+    .parsons-line-block__code {
+      overflow: hidden;
+      font-size: 15px;
+      font-weight: 500;
+      text-overflow: ellipsis;
+    }
 
     &:active {
       border-color: var(--color-border-strong);

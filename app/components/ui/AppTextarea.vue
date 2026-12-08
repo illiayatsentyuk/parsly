@@ -10,6 +10,12 @@ const props = withDefaults(
     rows?: number;
     readonly?: boolean;
     disabled?: boolean;
+    /** Monospace font for code; `false` for plain prose. */
+    mono?: boolean;
+    /** Keeps long lines unwrapped, as code editors do. */
+    noWrap?: boolean;
+    /** Larger display-font label, used as a card heading. */
+    prominentLabel?: boolean;
   }>(),
   {
     hideLabel: false,
@@ -18,6 +24,9 @@ const props = withDefaults(
     rows: 8,
     readonly: false,
     disabled: false,
+    mono: true,
+    noWrap: false,
+    prominentLabel: false,
   },
 );
 
@@ -27,12 +36,21 @@ const errorId = `${textareaId}-error`;
 
 <template>
   <div class="app-textarea">
-    <label
-      :for="textareaId"
-      :class="['app-textarea__label', { 'visually-hidden': props.hideLabel }]"
-    >
-      {{ props.label }}
-    </label>
+    <div class="app-textarea__header">
+      <label
+        :for="textareaId"
+        :class="[
+          'app-textarea__label',
+          {
+            'visually-hidden': props.hideLabel,
+            'app-textarea__label--prominent': props.prominentLabel,
+          },
+        ]"
+      >
+        {{ props.label }}
+      </label>
+      <slot name="label-aside" />
+    </div>
     <textarea
       :id="textareaId"
       v-model="model"
@@ -43,9 +61,31 @@ const errorId = `${textareaId}-error`;
       :disabled="props.disabled"
       :aria-invalid="Boolean(props.error) || undefined"
       :aria-describedby="props.error ? errorId : undefined"
-      :class="['app-textarea__field', { 'app-textarea__field--error': props.error }]"
+      :class="[
+        'app-textarea__field',
+        {
+          'app-textarea__field--error': props.error,
+          'app-textarea__field--prose': !props.mono,
+          'app-textarea__field--no-wrap': props.noWrap,
+        },
+      ]"
     ></textarea>
-    <span v-if="props.error" :id="errorId" class="app-textarea__error">{{ props.error }}</span>
+    <p v-if="props.error" :id="errorId" role="alert" class="app-textarea__error">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v6M12 16.5v.5" />
+      </svg>
+      {{ props.error }}
+    </p>
   </div>
 </template>
 
@@ -55,9 +95,22 @@ const errorId = `${textareaId}-error`;
   flex-direction: column;
   gap: 6px;
 
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
   &__label {
     font-size: var(--text-sm);
     font-weight: 600;
+
+    &--prominent {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+    }
   }
 
   &__field {
@@ -97,6 +150,17 @@ const errorId = `${textareaId}-error`;
       opacity: var(--opacity-disabled);
     }
 
+    &--prose {
+      font-family: var(--font-body);
+      font-size: var(--text-md);
+      line-height: var(--leading-normal);
+    }
+
+    &--no-wrap {
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     &--error,
     &--error:hover:not(:disabled, :focus) {
       border-color: var(--color-danger);
@@ -105,7 +169,10 @@ const errorId = `${textareaId}-error`;
   }
 
   &__error {
-    font-size: var(--text-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
     color: var(--color-danger);
   }
 }

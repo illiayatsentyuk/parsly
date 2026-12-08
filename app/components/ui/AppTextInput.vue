@@ -8,6 +8,8 @@ const props = withDefaults(
     hideLabel?: boolean;
     placeholder?: string;
     error?: string;
+    /** Marks the field invalid when the message is shown elsewhere (e.g. a shared note). */
+    invalid?: boolean;
     type?: "text" | "url" | "search" | "email";
     /** `kid` is the 52px touch size used on student screens. */
     size?: "md" | "kid";
@@ -21,6 +23,7 @@ const props = withDefaults(
     hideLabel: false,
     placeholder: undefined,
     error: undefined,
+    invalid: false,
     type: "text",
     size: "md",
     mono: false,
@@ -32,6 +35,7 @@ const props = withDefaults(
 
 const inputId = useId();
 const errorId = `${inputId}-error`;
+const isInvalid = computed(() => props.invalid || Boolean(props.error));
 </script>
 
 <template>
@@ -50,19 +54,21 @@ const errorId = `${inputId}-error`;
       :readonly="props.readonly"
       :disabled="props.disabled"
       :autocomplete="props.autocomplete"
-      :aria-invalid="Boolean(props.error) || undefined"
+      :aria-invalid="isInvalid || undefined"
       :aria-describedby="props.error ? errorId : undefined"
       :class="[
         'app-text-input__field',
         `app-text-input__field--size-${props.size}`,
         {
-          'app-text-input__field--error': props.error,
+          'app-text-input__field--error': isInvalid,
           'app-text-input__field--mono': props.mono,
           'app-text-input__field--readonly': props.readonly,
         },
       ]"
     />
-    <span v-if="props.error" :id="errorId" class="app-text-input__error">{{ props.error }}</span>
+    <span v-if="props.error" :id="errorId" role="alert" class="app-text-input__error">{{
+      props.error
+    }}</span>
   </div>
 </template>
 

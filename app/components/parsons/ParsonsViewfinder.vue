@@ -1,18 +1,25 @@
 <script setup lang="ts">
 const props = withDefaults(
   defineProps<{
-    /** `scanning` shows the moving scan line, `found` turns the frame green with a check. */
+    /** `scanning` shows the scan line, `found` turns the frame green with a check. */
     state?: "scanning" | "found";
-    size?: number;
+    /** Any CSS length, e.g. `120px` or `min(72vw, 280px)`. */
+    size?: string;
+    /** Thicker corners and a bigger check for the full-screen camera. */
+    large?: boolean;
   }>(),
-  { state: "scanning", size: 120 },
+  { state: "scanning", size: "120px", large: false },
 );
 </script>
 
 <template>
   <div
-    :class="['parsons-viewfinder', `parsons-viewfinder--${props.state}`]"
-    :style="{ width: `${props.size}px`, height: `${props.size}px` }"
+    :class="[
+      'parsons-viewfinder',
+      `parsons-viewfinder--${props.state}`,
+      { 'parsons-viewfinder--large': props.large },
+    ]"
+    :style="{ width: props.size, height: props.size }"
     aria-hidden="true"
   >
     <span class="parsons-viewfinder__corner parsons-viewfinder__corner--top-left"></span>
@@ -22,8 +29,6 @@ const props = withDefaults(
     <span v-if="props.state === 'scanning'" class="parsons-viewfinder__line"></span>
     <span v-else class="parsons-viewfinder__found">
       <svg
-        width="24"
-        height="24"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -41,8 +46,21 @@ const props = withDefaults(
 // Frame drawn over the camera picture on a dark background.
 .parsons-viewfinder {
   --viewfinder-color: var(--color-on-dark);
+  --viewfinder-corner: 28px;
+  --viewfinder-stroke: 4px;
+  --viewfinder-radius: 14px;
+  --viewfinder-inset: 12px;
+  --viewfinder-check: 48px;
 
   position: relative;
+
+  &--large {
+    --viewfinder-corner: 52px;
+    --viewfinder-stroke: 5px;
+    --viewfinder-radius: 24px;
+    --viewfinder-inset: 24px;
+    --viewfinder-check: 72px;
+  }
 
   &--found {
     --viewfinder-color: var(--color-scan-found);
@@ -50,48 +68,52 @@ const props = withDefaults(
 
   &__corner {
     position: absolute;
-    width: 28px;
-    height: 28px;
+    width: var(--viewfinder-corner);
+    height: var(--viewfinder-corner);
     border: 0 solid var(--viewfinder-color);
     transition: border-color var(--duration-base);
 
     &--top-left {
       top: 0;
       left: 0;
-      border-width: 4px 0 0 4px;
-      border-top-left-radius: 14px;
+      border-top-width: var(--viewfinder-stroke);
+      border-left-width: var(--viewfinder-stroke);
+      border-top-left-radius: var(--viewfinder-radius);
     }
 
     &--top-right {
       top: 0;
       right: 0;
-      border-width: 4px 4px 0 0;
-      border-top-right-radius: 14px;
+      border-top-width: var(--viewfinder-stroke);
+      border-right-width: var(--viewfinder-stroke);
+      border-top-right-radius: var(--viewfinder-radius);
     }
 
     &--bottom-left {
       bottom: 0;
       left: 0;
-      border-width: 0 0 4px 4px;
-      border-bottom-left-radius: 14px;
+      border-bottom-width: var(--viewfinder-stroke);
+      border-left-width: var(--viewfinder-stroke);
+      border-bottom-left-radius: var(--viewfinder-radius);
     }
 
     &--bottom-right {
       right: 0;
       bottom: 0;
-      border-width: 0 4px 4px 0;
-      border-bottom-right-radius: 14px;
+      border-right-width: var(--viewfinder-stroke);
+      border-bottom-width: var(--viewfinder-stroke);
+      border-bottom-right-radius: var(--viewfinder-radius);
     }
   }
 
   &__line {
     position: absolute;
     top: 50%;
-    right: 12px;
-    left: 12px;
+    right: var(--viewfinder-inset);
+    left: var(--viewfinder-inset);
     height: 2px;
     background: var(--color-scan);
-    box-shadow: 0 0 12px 2px var(--color-scan);
+    box-shadow: 0 0 16px 2px var(--color-scan);
     animation: parsons-viewfinder-scan 2s ease-in-out infinite alternate;
   }
 
@@ -103,8 +125,9 @@ const props = withDefaults(
     justify-content: center;
 
     svg {
-      box-sizing: content-box;
-      padding: 12px;
+      width: var(--viewfinder-check);
+      height: var(--viewfinder-check);
+      padding: calc(var(--viewfinder-check) / 4);
       border-radius: 50%;
       background: var(--color-scan-found);
       color: var(--color-on-dark);

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { RouteLocationRaw } from "vue-router";
-
 export interface AppModeSwitchItem {
   label: string;
-  to: RouteLocationRaw;
+  /** Route path; the item is active on it and on every route below it. */
+  to: string;
+  /** SVG path data of a 24×24 stroke icon shown before the label. */
+  icon?: string;
 }
 
 const props = defineProps<{
@@ -11,6 +12,8 @@ const props = defineProps<{
   /** Accessible name of the navigation, e.g. "Mode". */
   label: string;
 }>();
+
+const isRouteActive = useIsRouteActive();
 </script>
 
 <template>
@@ -19,8 +22,28 @@ const props = defineProps<{
       v-for="item in props.items"
       :key="item.label"
       :to="item.to"
-      class="app-mode-switch__item"
+      :class="[
+        'app-mode-switch__item',
+        { 'app-mode-switch__item--active': isRouteActive(item.to) },
+      ]"
+      :aria-current="isRouteActive(item.to) ? 'page' : undefined"
+      active-class=""
+      exact-active-class=""
     >
+      <svg
+        v-if="item.icon"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path :d="item.icon" />
+      </svg>
       {{ item.label }}
     </NuxtLink>
   </nav>
@@ -28,16 +51,18 @@ const props = defineProps<{
 
 <style lang="scss" scoped>
 .app-mode-switch {
-  align-self: flex-start;
   display: inline-flex;
+  align-self: flex-start;
   gap: 2px;
   padding: 3px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface-2);
 
   &__item {
     display: flex;
     align-items: center;
+    gap: 6px;
     height: 34px;
     padding: 0 var(--space-4);
     border-radius: var(--radius-pill);
@@ -50,13 +75,13 @@ const props = defineProps<{
       color var(--duration-fast),
       box-shadow var(--duration-fast);
 
-    &:hover:not([aria-current="page"]) {
+    &:hover:not(.app-mode-switch__item--active) {
       background: var(--color-surface-pressed);
       color: var(--color-text);
     }
 
-    // NuxtLink sets aria-current="page" on the exact active route.
-    &[aria-current="page"] {
+    // Active on the mode's route and every nested route (e.g. /teacher/qr).
+    &--active {
       background: var(--color-surface);
       color: var(--color-text);
       box-shadow: var(--shadow-sm);

@@ -27,6 +27,11 @@ function getStepState(index: number): "done" | "current" | "upcoming" {
     >
       <span class="app-steps__number" aria-hidden="true">{{ index + 1 }}</span>
       <span class="app-steps__label">{{ step }}</span>
+      <span
+        v-if="index < props.steps.length - 1"
+        class="app-steps__separator"
+        aria-hidden="true"
+      ></span>
     </li>
   </ol>
 </template>
@@ -36,7 +41,7 @@ function getStepState(index: number): "done" | "current" | "upcoming" {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   list-style: none;
 
   &__item {
@@ -71,7 +76,14 @@ function getStepState(index: number): "done" | "current" | "upcoming" {
 
   &__item--upcoming {
     color: var(--color-text-muted);
-    font-weight: 400;
+    font-weight: 500;
+  }
+
+  &__separator {
+    width: 40px;
+    height: 1px;
+    margin-left: var(--space-2);
+    background: var(--color-border-strong);
   }
 
   &__item--upcoming &__number {
@@ -84,6 +96,10 @@ function getStepState(index: number): "done" | "current" | "upcoming" {
   @include media-down($md) {
     &__item:not(.app-steps__item--current) &__label {
       @include visually-hidden;
+    }
+
+    &__separator {
+      width: 16px;
     }
   }
 }
