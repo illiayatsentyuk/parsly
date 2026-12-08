@@ -19,15 +19,8 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 1120px;
+  max-width: var(--container-max);
   margin: 120px auto 0;
-
-  &__title {
-    font-size: 48px;
-    font-weight: 700;
-    line-height: 67px;
-    color: var(--text-primary);
-  }
 
   &__status-container {
     display: flex;
@@ -40,17 +33,18 @@
   }
 
   &__status {
+    font-family: var(--font-display);
     font-size: 64px;
     font-weight: 700;
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
   }
 
   &__title {
     margin-top: 24px;
-    font-size: 24px;
+    font-size: var(--text-lg);
     font-weight: 700;
     line-height: 100%;
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
   }
 
   &__links {
@@ -62,16 +56,16 @@
 
   &__link {
     padding: 18px 16px;
-    color: var(--primary-blue);
-    font-size: 16px;
+    color: var(--color-primary);
+    font-size: var(--text-md);
     font-weight: 500;
-    transition: var(--default-transition);
+    transition: color var(--duration-fast);
     background: none;
     border: none;
     cursor: pointer;
 
     &:hover {
-      color: var(--primary-hover);
+      color: var(--color-primary-hover);
     }
   }
 }
@@ -83,7 +77,7 @@
   transform: translate(-50%, -50%);
   width: 50%;
   height: 43px;
-  background-color: var(--primary-blue);
+  background-color: var(--color-primary);
   border-radius: 100%;
   opacity: 0.5;
   filter: blur(28px);

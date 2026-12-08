@@ -1,18 +1,17 @@
-// Width breakpoints
-$xs: 360px; // >= 360px
-$s: 576px; // >= 576px
-$md: 768px; // >= 768px
-$lg: 1024px; // >= 1024px
-$xl: 1280px; // >= 1280px
-$xxl: 1440px; // >= 1440px
-$xxxl: 1600px; // >= 1600px
-$xxxxl: 1650px; // >= 1650px
-$xxxxxl: 1700px; // >= 1700px
+// Width breakpoints (mobile first, used with the `media` mixin).
+// Design frames: phone 390, tablet 834, desktop 1280 / 1440.
+$xs: 360px; // >= 360px, small phones
+$sm: 576px; // >= 576px, large phones
+$md: 721px; // >= 721px, the design switches from the phone layout above 720px
+$lg: 1024px; // >= 1024px, tablets in landscape, small laptops
+$xl: 1280px; // >= 1280px, desktop
+$xxl: 1440px; // >= 1440px, wide desktop
 
-// Height breakpoints
+// Height breakpoints (used with the `media-height` mixin).
 $xs-height: 650px; // >= 650px
-$s-height: 800px; // >= 800px
-$sm-height: 900px; // >= 880px
-$m-height: 950px; // >= 950px
-$l-height: 1024px; // >= 1024px
-$xl-height: 1200px; // >= 1200px
+$sm-height: 800px; // >= 800px
+$md-height: 950px; // >= 950px
+$lg-height: 1200px; // >= 1200px
+
+// Content column width; matches --container-max.
+$container-max: 1200px;

@@ -1,0 +1,102 @@
+/*
+ * Parsly design tokens.
+ * Source of truth: the "Дизайн-система" page of the design artifact (see CLAUDE.md).
+ * Components read every color, size, spacing and radius from these variables.
+ */
+
+:root {
+  /* Neutrals */
+  --color-bg: #f6f7f9;
+  --color-surface: #fff;
+  --color-surface-2: #eef1f5;
+  --color-surface-pressed: #e2e7ee;
+  --color-border: #d9dee5;
+  --color-border-strong: #b8c0cc;
+  --color-text: #14171c;
+  --color-text-muted: #5a6372;
+
+  /* Brand */
+  --color-primary: #3451d1;
+  --color-primary-hover: #2840b0;
+  --color-primary-pressed: #1f339a;
+  --color-primary-soft: #e8ecfc;
+  --color-on-primary: #fff;
+  --color-focus: #3451d1;
+
+  /* Accent and states */
+  --color-accent: #b4510a;
+  --color-accent-soft: #fdf0e5;
+  --color-warning-text: #8a3d07;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e4f4eb;
+  --color-danger: #c0352b;
+  --color-danger-soft: #fbe9e7;
+
+  /* Dark surfaces, scanner and code */
+  --color-dark-bg: #0e1116;
+  --color-on-dark: #fff;
+  --color-on-dark-muted: #c9d0da;
+  --color-dark-control: rgb(255 255 255 / 14%);
+  --color-dark-border: rgb(255 255 255 / 30%);
+  --color-scan: #8ea2ff;
+  --color-scan-found: #2fa36b;
+  --color-code-text: #e6eaf0;
+  --color-qr-bg: #fff;
+
+  /* Rings and disabled state */
+  --focus-ring: 0 0 0 3px rgb(52 81 209 / 28%);
+  --error-ring: 0 0 0 3px rgb(192 53 43 / 18%);
+  --opacity-disabled: 0.45;
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 40px;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-code: 1.6;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* One nesting level inside a line block (teacher / student) */
+  --indent-step: 24px;
+  --indent-step-kid: 20px;
+
+  /* Control sizes */
+  --control-height: 44px;
+  --touch-kid: 52px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgb(20 23 28 / 6%);
+  --shadow-md: 0 6px 20px rgb(20 23 28 / 10%);
+  --shadow-lg: 0 14px 32px rgb(20 23 28 / 18%);
+
+  /* Motion: neighbours make room in 180 ms, a dropped line stays highlighted 500 ms */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-highlight: 500ms;
+
+  /* Layout */
+  --container-max: 1200px;
+}

@@ -72,7 +72,21 @@ export default defineNuxtConfig({
       },
     },
   },
-  css: ["@/styles/main.scss"],
+  components: [
+    // Design-system components are named App* in their files; the folder adds no prefix.
+    { path: "~/components/ui", pathPrefix: false },
+    "~/components",
+  ],
+  css: ["@/styles/variables.css", "@/styles/main.scss"],
+  fonts: {
+    // The design uses these families through CSS variables, which @nuxt/fonts cannot detect,
+    // so they are registered globally.
+    families: [
+      { name: "Inter", provider: "google", weights: [400, 500, 600], global: true },
+      { name: "Space Grotesk", provider: "google", weights: [500, 600, 700], global: true },
+      { name: "JetBrains Mono", provider: "google", weights: [400, 500], global: true },
+    ],
+  },
   stylelint: {
     configFile: "stylelint.config.mjs",
     exclude: ["**/node_modules/**", "virtual:", "**/_*.scss"],
