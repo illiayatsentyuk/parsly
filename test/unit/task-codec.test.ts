@@ -77,6 +77,25 @@ describe("decodeQrText", () => {
 });
 
 describe("encodeTask", () => {
+  it("carries a valid teacher email and drops an invalid one", () => {
+    const withEmail = encodeTask(
+      LINES,
+      [3, 1, 4, 2],
+      { ...SETTINGS, teacherEmail: " t@school.ua " },
+      "abc123",
+    );
+    const withTypo = encodeTask(
+      LINES,
+      [3, 1, 4, 2],
+      { ...SETTINGS, teacherEmail: "t@school" },
+      "abc123",
+    );
+
+    expect(decodeQrText(withEmail.qrText).teacherEmail).toBe("t@school.ua");
+    expect(withTypo.payload.m).toBeUndefined();
+    expect(decodeQrText(withTypo.qrText).teacherEmail).toBeNull();
+  });
+
   it("keeps each line's indentation inside its block", () => {
     const encoded = encodeTask(LINES, [3, 1, 4, 2], SETTINGS, "abc123");
 

@@ -27,6 +27,8 @@ interface TeacherTaskState {
   showWrongLines: boolean;
   /** 0 = unlimited. */
   attempts: number;
+  /** Optional; students send their results here. */
+  teacherEmail: string;
   /** Restored when "unlimited" is turned off. */
   lastLimitedAttempts: number;
   /** Line ids in the order the student receives them. */
@@ -46,6 +48,7 @@ function createInitialState(): TeacherTaskState {
     description: "",
     showWrongLines: true,
     attempts: DEFAULT_ATTEMPTS,
+    teacherEmail: "",
     lastLimitedAttempts: DEFAULT_ATTEMPTS,
     studentOrder: [],
     salt: "",
@@ -93,6 +96,7 @@ export function useTeacherTask() {
         description: state.value.description.trim(),
         showWrongLines: state.value.showWrongLines,
         attempts: state.value.attempts,
+        teacherEmail: state.value.teacherEmail,
       },
       state.value.salt,
     );

@@ -5,6 +5,7 @@ definePageMeta({ layout: "student" });
 useSeoMeta({ title: "Parsly — учень" });
 
 const session = useStudentSession();
+const savedResults = useSavedResults();
 const {
   screen,
   cameraError,
@@ -19,6 +20,7 @@ const {
   marks,
   tries,
   attemptsLeft,
+  result,
 } = session;
 
 const hasLinkError = ref(false);
@@ -34,6 +36,7 @@ function openDemo() {
 // A shared link carries the task in the URL fragment, which only the browser sees.
 onMounted(() => {
   session.restoreName();
+  savedResults.load();
   const { hash } = window.location;
   if (!hash.includes("t=")) {
     return;
@@ -50,6 +53,8 @@ onMounted(() => {
     <StudentAskScreen
       v-if="screen === 'ask'"
       v-model:link-error="hasLinkError"
+      :saved-results="savedResults.results.value"
+      @open-result="session.openSavedResult"
       @start-camera="session.startScanning"
       @open-link="openLink"
     />
@@ -65,6 +70,12 @@ onMounted(() => {
       :kind="cameraError"
       @retry="session.startScanning"
       @open-demo="openDemo"
+    />
+    <StudentReportScreen
+      v-else-if="screen === 'report' && result"
+      :saved="result"
+      @scan-next="session.startScanning"
+      @show-all="session.closeReport"
     />
     <StudentInvalidScreen v-else-if="screen === 'invalid'" @retry="session.startScanning" />
     <template v-else-if="task">
@@ -91,6 +102,7 @@ onMounted(() => {
         @move="session.moveSelected"
         @check="session.check"
         @retry="session.retry"
+        @save="session.saveResult"
         @scan-other="session.startScanning"
       />
       <StudentSuccessScreen
@@ -99,6 +111,7 @@ onMounted(() => {
         :student-name="fullName || 'Учень'"
         :tries="tries"
         :order="order"
+        @save="session.saveResult"
         @scan-next="session.startScanning"
       />
     </template>

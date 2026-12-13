@@ -8,6 +8,7 @@
  *   - o.w = 1 when wrong lines are shown; then `a` is the answer XOR-ed with the salt,
  *     otherwise `a` is `h:` + a hash of the answer (only "correct / not correct").
  *   - o.n = attempts, 0 = unlimited
+ *   - m = optional teacher email that receives student results
  * The answer lists, in the correct order, each block's index in `b`.
  *
  * Share link: `<origin>/s#t=<base64url(xor(qr text))>`. The fragment never reaches a server.
@@ -33,6 +34,8 @@ export interface TaskSettings {
   showWrongLines: boolean;
   /** 0 = unlimited. */
   attempts: number;
+  /** Where students send their results; empty = not set. */
+  teacherEmail?: string;
 }
 
 interface TaskPayload {
@@ -43,6 +46,7 @@ interface TaskPayload {
   o: { i: 0 | 1; w: 0 | 1; n: number };
   s: string;
   a: string;
+  m?: string;
 }
 
 export interface EncodedTask {
@@ -70,6 +74,13 @@ export interface DecodedTask {
   answer: string;
   /** Correct order; `null` in hash-only mode. */
   correct: CorrectPosition[] | null;
+  teacherEmail: string | null;
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function isValidEmail(value: string): boolean {
+  return EMAIL_PATTERN.test(value.trim());
 }
 
 /** `true` / `false` per line, or `null` for every line in hash-only mode when the answer is wrong. */
@@ -141,6 +152,10 @@ export function encodeTask(
     s: salt,
     a: encodedAnswer,
   };
+  const teacherEmail = settings.teacherEmail?.trim() ?? "";
+  if (isValidEmail(teacherEmail)) {
+    payload.m = teacherEmail;
+  }
   const qrText = QR_PREFIX + JSON.stringify(payload);
   return { payload, qrText, byteLength: toUtf8Bytes(qrText).length };
 }
@@ -216,6 +231,8 @@ export function decodeQrText(text: string): DecodedTask {
     salt: payload.s,
     answer: payload.a,
     correct: hashOnly ? null : decodeCorrectOrder(payload, blocks.length),
+    teacherEmail:
+      typeof payload.m === "string" && isValidEmail(payload.m) ? payload.m.trim() : null,
   };
 }
 

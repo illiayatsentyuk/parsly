@@ -10,6 +10,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
+  save: [];
   scanNext: [];
 }>();
 
@@ -54,7 +55,10 @@ const solution = computed(() =>
     <pre class="student-success__solution">{{ solution }}</pre>
 
     <template #actions>
-      <AppButton size="kid" block @click="emit('scanNext')">Сканувати наступну задачу</AppButton>
+      <AppButton size="kid" block @click="emit('save')">Зберегти результат</AppButton>
+      <AppButton variant="secondary" size="kid" block @click="emit('scanNext')">
+        Сканувати наступну задачу
+      </AppButton>
     </template>
   </StudentScreen>
 </template>

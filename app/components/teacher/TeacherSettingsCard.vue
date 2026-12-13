@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { MAX_ATTEMPTS, MIN_ATTEMPTS } from "~/composables/useTeacherTask";
 import { ICON_PATHS } from "~/utils/parsly/icons";
+import { isValidEmail } from "~/utils/parsly/task-codec";
 
 const emit = defineEmits<{
   back: [];
@@ -16,6 +17,16 @@ const title = computed({
 const description = computed({
   get: () => state.value.description,
   set: (value: string) => (state.value.description = value),
+});
+const teacherEmail = computed({
+  get: () => state.value.teacherEmail,
+  set: (value: string) => (state.value.teacherEmail = value),
+});
+const teacherEmailError = computed(() => {
+  const value = state.value.teacherEmail.trim();
+  return value && !isValidEmail(value)
+    ? "Перевірте адресу — з помилкою її не буде додано до задачі."
+    : undefined;
 });
 const showWrongLines = computed({
   get: () => state.value.showWrongLines,
@@ -41,6 +52,18 @@ const attempts = computed({
       :rows="3"
       placeholder="Що має вийти, коли рядки стоятимуть правильно?"
     />
+
+    <AppTextInput
+      v-model="teacherEmail"
+      type="email"
+      label="Ваша пошта для результатів (необов’язково)"
+      placeholder="teacher@school.ua"
+      autocomplete="email"
+      :error="teacherEmailError"
+    />
+    <p class="teacher-settings-card__hint">
+      Учні зможуть надіслати вам результат листом — навіть пізніше, з дому.
+    </p>
 
     <fieldset class="teacher-settings-card__checks">
       <legend class="teacher-settings-card__legend">Перевірка</legend>
@@ -128,6 +151,12 @@ const attempts = computed({
     margin-bottom: var(--space-3);
     font-size: var(--text-sm);
     font-weight: 600;
+  }
+
+  &__hint {
+    margin-top: calc(var(--space-5) * -1 + var(--space-2));
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
   }
 
   &__note {

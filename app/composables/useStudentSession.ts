@@ -7,6 +7,7 @@ import {
   type LineMark,
 } from "~/utils/parsly/task-codec";
 import type { CameraErrorKind } from "./useQrScanner";
+import type { SavedResult } from "./useSavedResults";
 
 export type StudentScreen =
   | "ask"
@@ -17,7 +18,8 @@ export type StudentScreen =
   | "intro"
   | "solve"
   | "result"
-  | "success";
+  | "success"
+  | "report";
 
 export type TaskSource = "qr" | "link";
 
@@ -73,6 +75,10 @@ export function useStudentSession() {
   const tries = ref(0);
   /** `null` = unlimited attempts. */
   const attemptsLeft = ref<number | null>(null);
+  const isSolved = ref(false);
+  const savedResults = useSavedResults();
+  /** Result shown on the report screen: just saved, or reopened from the device. */
+  const result = shallowRef<SavedResult | null>(null);
 
   let decodingTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -87,6 +93,8 @@ export function useStudentSession() {
     marks.value = null;
     tries.value = 0;
     attemptsLeft.value = decoded.attempts === 0 ? null : decoded.attempts;
+    isSolved.value = false;
+    result.value = null;
     hasNameError.value = false;
     screen.value = "intro";
   }
@@ -187,6 +195,8 @@ export function useStudentSession() {
     selectedBlock.value = null;
 
     if (isTaskSolved(result)) {
+      isSolved.value = true;
+      marks.value = result;
       screen.value = "success";
       return;
     }
@@ -201,6 +211,45 @@ export function useStudentSession() {
     marks.value = null;
     selectedBlock.value = null;
     screen.value = "solve";
+  }
+
+  /** Freezes the result and shows it as a QR code for the teacher. */
+  function saveResult() {
+    if (!task.value) {
+      return;
+    }
+    const canFinish = isSolved.value || attemptsLeft.value === 0;
+    if (!canFinish) {
+      return;
+    }
+    const lastMarks = marks.value;
+    // Hash-only tasks never reveal which lines are wrong.
+    const correctLines =
+      lastMarks && !lastMarks.includes(null)
+        ? lastMarks.filter((mark) => mark === true).length
+        : null;
+    const studentResult = {
+      studentName: fullName.value || "Учень",
+      taskTitle: task.value.title,
+      isSolved: isSolved.value,
+      tries: tries.value,
+      attemptLimit: task.value.attempts,
+      correctLines,
+      totalLines: order.value.length,
+      finishedAt: new Date(),
+    };
+    result.value = savedResults.add(studentResult, task.value.teacherEmail);
+    screen.value = "report";
+  }
+
+  function openSavedResult(saved: SavedResult) {
+    result.value = saved;
+    screen.value = "report";
+  }
+
+  function closeReport() {
+    result.value = null;
+    screen.value = "ask";
   }
 
   onScopeDispose(() => clearTimeout(decodingTimer));
@@ -219,6 +268,8 @@ export function useStudentSession() {
     marks,
     tries,
     attemptsLeft,
+    isSolved,
+    result,
     openFromInput,
     startScanning,
     stopScanning,
@@ -232,5 +283,8 @@ export function useStudentSession() {
     moveSelected,
     check,
     retry,
+    saveResult,
+    openSavedResult,
+    closeReport,
   };
 }

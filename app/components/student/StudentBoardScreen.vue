@@ -21,6 +21,7 @@ const emit = defineEmits<{
   move: [step: -1 | 1];
   check: [];
   retry: [];
+  save: [];
   scanOther: [];
 }>();
 
@@ -104,7 +105,7 @@ const summary = computed(() => {
     ? "рядків на своєму місці. Червоні стоять не там, де треба."
     : "Ще не все на місці. Учитель вирішив не підказувати, які саме рядки неправильні.";
   if (hasNoAttemptsLeft.value) {
-    text += " Спроби закінчились — покажи результат учителю.";
+    text += " Спроби закінчились — збережи результат і покажи QR-код учителю.";
   } else if (props.attemptsLeft !== null) {
     text += ` Залишилось спроб: ${props.attemptsLeft}.`;
   }
@@ -204,9 +205,12 @@ const summary = computed(() => {
       <AppButton v-else-if="!hasNoAttemptsLeft" size="kid" block @click="emit('retry')">
         Виправити й спробувати ще
       </AppButton>
-      <AppButton v-else variant="secondary" size="kid" block @click="emit('scanOther')">
-        Сканувати іншу задачу
-      </AppButton>
+      <template v-else>
+        <AppButton size="kid" block @click="emit('save')">Зберегти результат</AppButton>
+        <AppButton variant="secondary" size="kid" block @click="emit('scanOther')">
+          Сканувати іншу задачу
+        </AppButton>
+      </template>
     </div>
   </div>
 </template>

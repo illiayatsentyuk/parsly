@@ -1,9 +1,16 @@
 <script setup lang="ts">
+import type { SavedResult } from "~/composables/useSavedResults";
+
+const props = defineProps<{
+  savedResults: SavedResult[];
+}>();
+
 const hasLinkError = defineModel<boolean>("linkError", { required: true });
 
 const emit = defineEmits<{
   startCamera: [];
   openLink: [link: string];
+  openResult: [saved: SavedResult];
 }>();
 
 const isLinkFormOpen = ref(false);
@@ -44,6 +51,11 @@ watch(link, () => {
     <p class="student-ask__lead">
       Увімкни камеру й наведи її на QR-код на екрані чи дошці. Задача відкриється сама.
     </p>
+    <StudentSavedResults
+      v-if="props.savedResults.length > 0"
+      :results="props.savedResults"
+      @open="emit('openResult', $event)"
+    />
 
     <template #actions>
       <AppButton size="kid" block @click="emit('startCamera')">
